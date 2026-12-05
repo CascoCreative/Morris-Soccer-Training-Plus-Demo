@@ -37,8 +37,7 @@ try{if(!rm&&false&&!sessionStorage.getItem("mst-seen"))h.classList.add("first-vi
     <p class="ld-count"><span id="ld-n">0</span><small>%</small></p>
   </div>
 </div>
-<div class="curtain" aria-hidden="true"><span>Morris</span></div>
-<div class="cursor" aria-hidden="true"><div class="c-ring"><b></b></div><div class="c-dot"></div></div>
+<div class="curtain" aria-hidden="true"><span class="foot-word">Morris</span></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="hd">
   <div class="demo-bar">Plus plan demo by <a href="https://cascocreative.com" target="_blank" rel="noopener">Casco Creative</a>. Reviews, camps, highlight videos and payments are samples. Compare: <a href="https://morris-soccer-training.morrissportssites.workers.dev/">Starter</a> &middot; <a href="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/">Standard</a></div>
@@ -53,7 +52,7 @@ try{if(!rm&&false&&!sessionStorage.getItem("mst-seen"))h.classList.add("first-vi
       <a href="book.html"><span data-t="Book">Book</span></a>
     </nav>
     <div class="hd-right">
-      <a href="book.html" class="btn btn-sm" data-mag>Book<span class="xs-hide">&nbsp;a Session</span></a>
+      <a href="book.html" class="btn btn-sm" data-mag><span>Book<span class="xs-hide"> a Session</span></span></a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
     </div>
   </div>
@@ -79,39 +78,29 @@ try{if(!rm&&false&&!sessionStorage.getItem("mst-seen"))h.classList.add("first-vi
 </section>
 <section class="sec" aria-labelledby="hl-h" style="padding-top:clamp(3rem,6vw,5rem)">
   <div class="wrap">
-    <h2 id="hl-h" class="sr">Sample highlight videos</h2>
-    <p class="sample-note" data-rv><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><strong>Sample videos.</strong> These tiles show how a highlight gallery works on the Plus plan. Each one plays a stock clip. On a client's site, they play real highlight videos.</span></p>
-    <div class="hl-grid">
-      <button type="button" class="hl" data-rv data-lb="Season reel" data-cursor="Play">
-        <img src="img/wall-ecnl.webp" alt="" loading="lazy">
-        <span class="tag">Sample</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <span class="hl-in"><span class="hl-t">Season reel</span><span class="hl-meta">Full season, center back</span></span>
-      </button>
-      <button type="button" class="hl" data-rv data-lb="Recruiting reel" data-cursor="Play">
-        <img src="img/wall-mlsnext.webp" alt="" loading="lazy">
-        <span class="tag">Sample</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <span class="hl-in"><span class="hl-t">Recruiting reel</span><span class="hl-meta">3 minutes, for college coaches</span></span>
-      </button>
-      <button type="button" class="hl" data-rv data-lb="Single game" data-cursor="Play">
-        <img src="img/hero.webp" alt="" loading="lazy">
-        <span class="tag">Sample</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <span class="hl-in"><span class="hl-t">Single game</span><span class="hl-meta">Tournament final</span></span>
-      </button>
-      <button type="button" class="hl" data-rv data-lb="Defending cut" data-cursor="Play">
-        <img src="img/union-26.webp" alt="" loading="lazy">
-        <span class="tag">Sample</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <span class="hl-in"><span class="hl-t">Defending cut</span><span class="hl-meta">Tackles, recoveries, clearances</span></span>
-      </button>
-      <button type="button" class="hl" data-rv data-lb="Showcase reel" data-cursor="Play">
-        <img src="img/wall-hs.webp" alt="" loading="lazy">
-        <span class="tag">Sample</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <span class="hl-in"><span class="hl-t">Showcase reel</span><span class="hl-meta">Showcase weekend</span></span>
-      </button>
-      <button type="button" class="hl" data-rv data-lb="Skills reel" data-cursor="Play">
-        <img src="img/training-tall.webp" alt="" loading="lazy">
-        <span class="tag">Sample</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
-        <span class="hl-in"><span class="hl-t">Skills reel</span><span class="hl-meta">Training footage</span></span>
-      </button>
+    <h2 id="hl-h" class="sr">Highlight videos</h2>
+    <p class="sample-note" data-rv><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span><strong>Video spots.</strong> On a client's site, each of these plays a real highlight video from YouTube, Vimeo or an uploaded file.</span></p>
+    <div class="vslot big" data-rv>
+        <span class="vs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <p class="vs-t">Your video would be embedded here</p>
+        <p class="vs-s">Featured highlight video</p>
+      </div>
+    <div class="vgrid">
+      <div class="vslot" data-rv>
+        <span class="vs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <p class="vs-t">Your video would be embedded here</p>
+        <p class="vs-s">Highlight video 2</p>
+      </div>
+      <div class="vslot" data-rv>
+        <span class="vs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <p class="vs-t">Your video would be embedded here</p>
+        <p class="vs-s">Highlight video 3</p>
+      </div>
+      <div class="vslot" data-rv>
+        <span class="vs-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <p class="vs-t">Your video would be embedded here</p>
+        <p class="vs-s">Highlight video 4</p>
+      </div>
     </div>
   </div>
 </section>
@@ -127,21 +116,6 @@ try{if(!rm&&false&&!sessionStorage.getItem("mst-seen"))h.classList.add("first-vi
       <ul><li>Send me your game film</li><li>I pick the best moments and edit the video</li><li>You get a video ready to send to college coaches</li></ul>
       <button type="button" class="btn btn-block" data-demo="pay" data-what="Highlight Video, $50" data-mag="12">Order a video <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button><p class="stripe-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout by Stripe (off on this demo)</p>
     </div>
-  </div>
-</section>
-<div class="lb" role="dialog" aria-modal="true" aria-label="Sample highlight video">
-  <button type="button" class="lb-x" aria-label="Close video">&times;</button>
-  <div class="lb-box">
-    <video controls playsinline preload="none" poster="media/hero-poster.webp"><source src="media/hero-1080.mp4" type="video/mp4"></video>
-    <p class="lb-cap"><span class="tag">Sample</span><span class="lb-t"></span><span class="muted">Stock clip standing in for a real highlight video.</span></p>
-  </div>
-</div>
-
-<section class="cta">
-  <div class="wrap">
-    <h2 class="display" data-split>Let&rsquo;s <span class="outline">train</span></h2>
-    <p data-rv>Tell me about your player and what you want to work on. I'll get back to you to set up a time.</p>
-    <a href="book.html" class="mag" data-mag="40" data-cursor="hide"><span>Book now</span></a>
   </div>
 </section>
 </main>
@@ -180,7 +154,6 @@ try{if(!rm&&false&&!sessionStorage.getItem("mst-seen"))h.classList.add("first-vi
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong></strong><span></span></div></div>
-<div class="float-img" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
 <script src="js/gsap.min.js" defer></script>
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/lenis.min.js" defer></script>

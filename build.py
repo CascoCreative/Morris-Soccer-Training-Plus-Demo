@@ -76,8 +76,7 @@ try{{if(!rm&&{str(page == "index.html").lower()}&&!sessionStorage.getItem("mst-s
     <p class="ld-count"><span id="ld-n">0</span><small>%</small></p>
   </div>
 </div>
-<div class="curtain" aria-hidden="true"><span>Morris</span></div>
-<div class="cursor" aria-hidden="true"><div class="c-ring"><b></b></div><div class="c-dot"></div></div>
+<div class="curtain" aria-hidden="true"><span class="foot-word">Morris</span></div>
 <div class="grain" aria-hidden="true"></div>
 {header(page)}
 <main id="main">
@@ -97,7 +96,7 @@ def header(page):
 {nav}
     </nav>
     <div class="hd-right">
-      <a href="book.html" class="btn btn-sm" data-mag>Book<span class="xs-hide">&nbsp;a Session</span></a>
+      <a href="book.html" class="btn btn-sm" data-mag><span>Book<span class="xs-hide"> a Session</span></span></a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
     </div>
   </div>
@@ -144,7 +143,6 @@ FOOT = f"""</main>
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong></strong><span></span></div></div>
-<div class="float-img" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
 <script src="js/gsap.min.js" defer></script>
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/lenis.min.js" defer></script>
@@ -182,16 +180,16 @@ def phero(idx, eyebrow, h1, lead, img=None, alt="", pos="50% 40%"):
 LEVELS = [  # (slug, level, club/years, text, img, alt)
     ("ecnl", "ECNL", "Phoenix Rising &middot; 5 years",
      "Five seasons in the ECNL, one of the top youth leagues in the country. Named All-Conference First Team.",
-     "img/wall-ecnl.webp", "Ryan Morris in a red Phoenix Rising ECNL jersey, holding off an opponent"),
+     "img/wall-ecnl.webp", "Ryan Morris in a red Phoenix Rising ECNL jersey, holding off an opponent", "50% 0%"),
     ("mlsnext", "MLS Next", "Phoenix Rising &middot; 2 years",
      "Two seasons in MLS Next, the youth league run by Major League Soccer, playing for Phoenix Rising.",
-     "img/wall-mlsnext.webp", "Ryan Morris in a black Phoenix Rising MLS Next kit, holding a ball"),
+     "img/wall-mlsnext.webp", "Ryan Morris in a black Phoenix Rising MLS Next kit, holding a ball", "50% 10%"),
     ("hs", "High School", "Eagles &middot; 2 years",
      "Two years with the Eagles at Sandra Day O'Connor High School. Team captain.",
-     "img/wall-hs.webp", "Ryan Morris wearing the captain's armband in a blue Eagles No. 22 jersey at a night game"),
+     "img/wall-hs.webp", "Ryan Morris wearing the captain's armband in a blue Eagles No. 22 jersey at a night game", "50% 30%"),
     ("ncaa", "NCAA", "Union College &middot; now",
      "Defender, No. 4, for Union College men's soccer. 29 games, 24 starts and 2,000+ minutes so far.",
-     "img/wall-ncaa.webp", "Ryan Morris at Union College preseason training"),
+     "img/wall-ncaa.webp", "Ryan Morris at Union College preseason training", "50% 0%"),
 ]
 
 SERVICES = [  # name, price, unit, text, image
@@ -206,7 +204,13 @@ REVIEWS = [
     ("My son went from nervous on the ball to asking for it every game. Ryan explains the why behind every drill.", "Sample parent", "Parent of a 12-year-old"),
     ("The 1v1 defending work was exactly what I needed before high school tryouts. You can tell he's played at a high level.", "Sample player", "High school player, 15"),
     ("Small groups are a great value. My daughter trains with teammates and gets real touches the whole time.", "Sample parent", "Parent of a 10-year-old"),
+    ("Ryan made my highlight video and I sent it to every coach on my list. It looked professional.", "Sample player", "High school player, 17"),
+    ("Sessions are organized and high energy. My kids never stand around waiting in lines.", "Sample parent", "Parent of a 9- and 11-year-old"),
+    ("He came to our town field, which made scheduling so much easier for our family.", "Sample parent", "Parent of a 13-year-old"),
+    ("The recruiting advice was honest and practical. We finally understood how the process works.", "Sample parent", "Parent of a 16-year-old"),
+    ("My first touch is so much cleaner after a month of sessions. I feel more confident in games.", "Sample player", "Club player, 14"),
 ]
+STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18.1 5.6 21.6 7 14.5 1.7 9.5l7.2-.9z"/></svg>'
 
 
 def stats(items, cls=""):
@@ -231,10 +235,10 @@ def pay_btn(label, what):
 # ---------------- HOME ----------------
 wall = "".join(f"""
     <a class="panel" href="about.html#path" data-cursor="View" data-wall>
-      <img src="{img}" alt="{alt}" width="900" height="1200" loading="lazy">
+      <img src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}">
       <span class="p-num">0{i+1}</span>
       <span class="p-in"><span class="p-lvl display">{lvl}</span><span class="p-meta" style="display:block">{meta}</span><span class="p-txt" style="display:block">{txt}</span></span>
-    </a>""" for i, (slug, lvl, meta, txt, img, alt) in enumerate(LEVELS))
+    </a>""" for i, (slug, lvl, meta, txt, img, alt, pos) in enumerate(LEVELS))
 
 hcards = "".join(f"""
       <a class="hcard" href="training.html" data-cursor="View">
@@ -242,11 +246,12 @@ hcards = "".join(f"""
         <div><h3>{n}</h3><p>{t}</p><p class="hc-price">{p}<small>{u}</small></p></div>
       </a>""" for i, (n, p, u, t, _) in enumerate(SERVICES))
 
-rev_slides = "".join(f"""
-      <blockquote class="rev-slide{' on' if i == 0 else ''}" data-i="{i}">
-        <p class="rev-q">&ldquo;{q}&rdquo;</p>
-        <footer class="rev-who"><b>{who}</b><span>{role}</span><span class="tag">Sample</span></footer>
-      </blockquote>""" for i, (q, who, role) in enumerate(REVIEWS))
+rev_cards = "".join(f"""
+        <figure class="rcard">
+          <div class="stars" role="img" aria-label="5 out of 5 stars (sample)">{STAR*5}</div>
+          <blockquote><p>&ldquo;{q}&rdquo;</p></blockquote>
+          <figcaption><span><b>{who}</b><small>{role}</small></span><span class="tag">Sample</span></figcaption>
+        </figure>""" for q, who, role in REVIEWS)
 
 home = head("index.html",
             "Morris Soccer Training | Private Soccer Training in Portland, Maine",
@@ -289,7 +294,7 @@ home = head("index.html",
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow" data-rv><span class="n">02</span> The path</p><h2 id="path-h" class="display h-lg" data-split>Four <span class="accent">levels</span></h2></div>
-      <p class="lead" data-rv>Every level your player is chasing, I've played. Hover a photo to see each step.</p>
+      <p class="lead" data-rv>Every level your player is chasing, I've played.<span class="desk-only"> Hover a photo to see each step.</span></p>
     </div>
   </div>
   <div class="wrap" style="max-width:none">
@@ -305,6 +310,7 @@ home = head("index.html",
       <p class="lead" data-rv>Every session is 60 to 90 minutes. Bring cleats and water. I bring the rest.</p>
     </div>
   </div>
+  <div class="hs-pin">
   <p class="swipe" aria-hidden="true">Swipe {ARR}</p>
   <div class="hs-track">{hcards}
       <a class="hcard img-card" href="training.html" data-cursor="View">
@@ -313,6 +319,7 @@ home = head("index.html",
       </a>
   </div>
   <div class="hs-bar" aria-hidden="true"><i></i></div>
+  </div>
 </section>
 
 {marquee(["Individual", "Small groups", "Film review", "Recruiting", "Highlight videos"])}
@@ -325,12 +332,11 @@ home = head("index.html",
       <p class="lead" data-rv style="margin-top:1.5rem">Recruiting starts with film. I cut your game footage into a highlight video you can send to college coaches, for $50.</p>
       <a href="highlights.html" class="text-link" data-rv style="margin-top:2rem">See highlight videos {ARR}</a>
     </div>
-    <a class="fvid" href="highlights.html" data-cursor="Play" data-rv>
-      <video muted loop playsinline preload="none" poster="media/hero-poster.webp" data-autoplay data-src-sm="media/hero-540.mp4" data-src-lg="media/hero-540.mp4" aria-hidden="true"></video>
-      <span class="play" aria-hidden="true">Play</span>
-      <span class="cap">Sample reel</span>
-      <span class="sr">See highlight videos</span>
-    </a>
+    <div class="vslot" data-rv>
+      <span class="vs-play" aria-hidden="true">{I_PLAY}</span>
+      <p class="vs-t">Highlight video would be embedded here</p>
+      <p class="vs-s">YouTube, Vimeo or an uploaded file</p>
+    </div>
   </div>
 </section>
 
@@ -339,8 +345,15 @@ home = head("index.html",
     <p class="eyebrow" data-rv><span class="n">05</span> Reviews</p>
     <h2 id="rev-h" class="display h-md" data-split style="margin:1rem 0 2rem">What families <span class="accent">say</span></h2>
     {SAMPLE_NOTE("<strong>Sample reviews.</strong> This is a demo of the Plus plan. These reviews are placeholders written for the demo, not real clients. On a client's site, this shows their real reviews.")}
-    <div class="rev" data-reviews>{rev_slides}
-      <div class="rev-bars">{"".join(f'<button type="button" aria-label="Show review {i+1}"><i></i></button>' for i in range(len(REVIEWS)))}</div>
+    <div class="rcar" data-carousel aria-roledescription="carousel" aria-label="Sample reviews">
+      <div class="rtrack" tabindex="0">{rev_cards}
+      </div>
+      <div class="rctl">
+        <div class="rprog" aria-hidden="true"><i></i></div>
+        <span class="rcount" aria-hidden="true"><b>01</b> / {len(REVIEWS):02d}</span>
+        <button type="button" class="rbtn" data-dir="-1" aria-label="Previous reviews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="rbtn" data-dir="1" aria-label="Next reviews">{ARR}</button>
+      </div>
     </div>
   </div>
 </section>
@@ -376,13 +389,31 @@ home = head("index.html",
 """ + FOOT
 
 # ---------------- TRAINING ----------------
-svc_rows = "".join(f"""
-      <li data-rv data-img="{img}">
-        <span class="i">0{i+1}</span>
-        <div><h3>{n}</h3><p>{t}</p></div>
-        <p class="pr">{p}<small>{u}</small></p>
-        <img class="thumb" src="{img}" alt="" loading="lazy">
-      </li>""" for i, (n, p, u, t, img) in enumerate(SERVICES))
+ORBIT = [  # name, short name, price, unit, text, details, pay label, pay what
+    ("Individual Training", "Individual", "$40", "per session", "One-on-one sessions built around your game. We focus on what you need most, whether that's first touch, 1v1 moves, finishing or defending.",
+     ["One-on-one, 60-90 minutes", "Built around your player's goals", "Ages 8-16, any skill level"], "Pay for a session", "Individual Training, $40"),
+    ("Small Group Training", "Small Group", "$20", "per person", "Up to 6 players per group. A good fit for teammates or friends who want to train together and split the cost.",
+     ["Up to 6 players", "60-90 minutes", "Train with teammates or friends"], "Pay per player", "Small Group Training, $20 per person"),
+    ("Highlight Video Making", "Highlight Video", "$50", "per video", "For players building a recruiting profile. I edit your game film into a highlight video you can send to college coaches.",
+     ["Edited from your game film", "Ready to send to college coaches"], "Order a video", "Highlight Video, $50"),
+    ("Film Review", "Film Review", "Add-on", "price varies", "Usually added to a session. We go through your game film together and turn what we see into things to work on.",
+     ["Added to a session", "Game film, broken down together", "Ask about price when you book"], None, None),
+    ("College Recruiting Advising", "Recruiting", "Add-on", "price varies", "Usually added to a session. Guidance on the recruiting process from someone who just went through it.",
+     ["Added to a session", "Help with the recruiting process", "Ask about price when you book"], None, None),
+]
+N_ORB = len(ORBIT)
+orb_chips = "".join(f"""
+      <div class="ochip" data-i="{i}" aria-hidden="true"><span class="oc-n">0{i+1}</span><span class="oc-name">{s}</span><span class="oc-p">{p}</span></div>""" for i, (n, s, p, u, t, d, pl, pw) in enumerate(ORBIT))
+orb_panels = "".join(f"""
+        <article class="opanel{' on' if i == 0 else ''}" data-i="{i}">
+          <p class="op-n"><b>0{i+1}</b> / 0{N_ORB}</p>
+          <h3>{n}</h3>
+          <p class="op-price">{p}<small>{u}</small></p>
+          <p class="op-t">{t}</p>
+          <ul>{"".join(f"<li>{x}</li>" for x in d)}</ul>
+          <div class="op-act">{(f'<button type="button" class="btn" data-demo="pay" data-what="{pw}">{pl} {ARR}</button>') if pl else (f'<a href="book.html" class="btn btn-ghost">Ask when you book {ARR}</a>')}</div>
+        </article>""" for i, (n, s, p, u, t, d, pl, pw) in enumerate(ORBIT))
+orb_nav = "".join(f'<li data-i="{i}"{" class=\"on\"" if i == 0 else ""}><span>0{i+1}</span>{s}</li>' for i, (n, s, *_r) in enumerate(ORBIT))
 
 PLANS = [
     ("Individual", "$40", "per session", ["One-on-one with Ryan", "60-90 minutes", "Built around your player's goals", "Add film review or recruiting advising"], "Pay for a session", "Individual Training, $40", False),
@@ -404,13 +435,27 @@ training = head("training.html",
     "01", "Training", 'Sessions <span class="accent">&amp;</span> prices',
     "Individual and small-group training for ages 8-16 and every skill level, plus film and recruiting help for older players.",
     "img/training.webp", "Ryan Morris working on 1v1 moves at a training session", "55% 35%") + f"""
-<section class="sec" aria-labelledby="list-h" style="padding-top:clamp(3rem,6vw,5rem)">
+<section class="orbit" aria-labelledby="orb-h" data-orbit>
+  <div class="orb-stage">
+    <div class="orb-glow" aria-hidden="true"></div>
+    <div class="orb-ring" aria-hidden="true"></div>
+    <div class="orb-ball" aria-hidden="true"><canvas></canvas><span class="orb-shadow"></span></div>{orb_chips}
+    <div class="orb-hud">
+      <p class="eyebrow"><span class="n">Training</span> Services</p>
+      <h2 id="orb-h" class="sr">Services and prices</h2>
+      <div class="orb-panels">{orb_panels}
+      </div>
+    </div>
+    <ol class="orb-nav" aria-hidden="true">{orb_nav}</ol>
+    <p class="orb-hint" aria-hidden="true">Scroll to rotate</p>
+  </div>
+</section>
+<section class="sec" aria-labelledby="det-h">
   <div class="wrap">
-    <h2 id="list-h" class="sr">Services</h2>
-    <ul class="svc" data-float>{svc_rows}
-    </ul>
+    <p class="eyebrow" data-rv>Session details</p>
+    <h2 id="det-h" class="display h-lg" data-split style="margin-top:1rem">The <span class="accent">details</span></h2>
     {stats([("Max group size", 6, False), ("Minutes per session", 90, False), ("Youngest age", 8, False), ("Oldest age", 16, False)])}
-    <p class="muted" data-rv style="margin-top:1.5rem">Sessions run 60 to 90 minutes. Bring cleats and water. I bring all the other equipment.</p>
+    <p class="muted" data-rv style="margin-top:1.5rem">Sessions run 60 to 90 minutes. Bring cleats and water. I bring all the other equipment. Please cancel at least 24 hours ahead. Sessions can also be cancelled because of bad weather.</p>
   </div>
 </section>
 {marquee(["Pay online", "Book online", "Train"])}
@@ -453,21 +498,21 @@ training = head("training.html",
 # ---------------- ABOUT ----------------
 chaps = "".join(f"""
       <article class="chap">
-        <figure><img src="{img}" alt="{alt}" width="900" height="1200" loading="lazy"></figure>
+        <figure><img src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}"></figure>
         <div>
           <span class="big" aria-hidden="true">0{i+1}</span>
           <p class="when">{meta}</p>
           <h3>{lvl}</h3>
           <p>{txt}</p>
         </div>
-      </article>""" for i, (slug, lvl, meta, txt, img, alt) in enumerate(LEVELS))
+      </article>""" for i, (slug, lvl, meta, txt, img, alt, pos) in enumerate(LEVELS))
 strip_imgs = ["img/hero.webp", "img/wall-ecnl.webp", "img/rising-wide.webp", "img/wall-mlsnext.webp", "img/union-26.webp", "img/wall-hs.webp", "img/training.webp", "img/wall-ncaa.webp"]
 about = head("about.html",
              "About Ryan Morris | Morris Soccer Training, Portland, Maine",
              "Ryan Morris is a defender at Union College with five years of ECNL and two years of MLS Next. He trains players ages 8-16 in Portland, Maine.") + phero(
     "02", "About the coach", 'Ryan <span class="accent">Morris</span>',
     "Defender, No. 4, Union College men's soccer. I train young players in the Portland, Maine area.",
-    "img/rising-wide.webp", "Ryan Morris on the ball for Phoenix Rising", "55% 45%") + f"""
+    "img/rising-wide.webp", "Ryan Morris on the ball for Phoenix Rising", "55% 0%") + f"""
 <section class="sec" aria-labelledby="col-h">
   <div class="wrap split">
     <div class="frame" data-reveal><img src="img/media-day.webp" alt="Ryan Morris holding a ball in his Union College No. 4 jersey" width="800" height="1000" loading="lazy" data-par="8"></div>
@@ -487,7 +532,9 @@ about = head("about.html",
       <p class="lead" data-rv>7+ years of ECNL and MLS Next with Phoenix Rising, high school with the Eagles, and now college soccer at Union.</p>
     </div>
   </div>
+  <div class="path-pin">
   <div class="path-track">{chaps}
+  </div>
   </div>
 </section>
 <section class="sec" aria-label="Photos" style="overflow:hidden">
@@ -565,22 +612,15 @@ camps = head("camps.html",
     </form>
   </div>
 </section>
-{cta()}
 """ + FOOT
 
-# ---------------- HIGHLIGHTS (samples) ----------------
-HL = [("Season reel", "Full season, center back", "img/wall-ecnl.webp"),
-      ("Recruiting reel", "3 minutes, for college coaches", "img/wall-mlsnext.webp"),
-      ("Single game", "Tournament final", "img/hero.webp"),
-      ("Defending cut", "Tackles, recoveries, clearances", "img/union-26.webp"),
-      ("Showcase reel", "Showcase weekend", "img/wall-hs.webp"),
-      ("Skills reel", "Training footage", "img/training-tall.webp")]
-hl_tiles = "".join(f"""
-      <button type="button" class="hl" data-rv data-lb="{t}" data-cursor="Play">
-        <img src="{img}" alt="" loading="lazy">
-        <span class="tag">Sample</span><span class="pl">{I_PLAY}</span>
-        <span class="hl-in"><span class="hl-t">{t}</span><span class="hl-meta">{m}</span></span>
-      </button>""" for t, m, img in HL)
+# ---------------- HIGHLIGHTS (placeholders) ----------------
+def vslot(title, sub, big=False):
+    return f"""<div class="vslot{' big' if big else ''}" data-rv>
+        <span class="vs-play" aria-hidden="true">{I_PLAY}</span>
+        <p class="vs-t">{title}</p>
+        <p class="vs-s">{sub}</p>
+      </div>"""
 highlights = head("highlights.html",
                   "Highlight Videos | Morris Soccer Training, Portland, Maine",
                   "Recruiting highlight videos for youth and high school soccer players, $50. Portland, Maine.") + phero(
@@ -589,9 +629,13 @@ highlights = head("highlights.html",
     "media/hero-poster.webp", "", "60% 60%") + f"""
 <section class="sec" aria-labelledby="hl-h" style="padding-top:clamp(3rem,6vw,5rem)">
   <div class="wrap">
-    <h2 id="hl-h" class="sr">Sample highlight videos</h2>
-    {SAMPLE_NOTE("<strong>Sample videos.</strong> These tiles show how a highlight gallery works on the Plus plan. Each one plays a stock clip. On a client's site, they play real highlight videos.")}
-    <div class="hl-grid">{hl_tiles}
+    <h2 id="hl-h" class="sr">Highlight videos</h2>
+    {SAMPLE_NOTE("<strong>Video spots.</strong> On a client's site, each of these plays a real highlight video from YouTube, Vimeo or an uploaded file.")}
+    {vslot("Your video would be embedded here", "Featured highlight video", True)}
+    <div class="vgrid">
+      {vslot("Your video would be embedded here", "Highlight video 2")}
+      {vslot("Your video would be embedded here", "Highlight video 3")}
+      {vslot("Your video would be embedded here", "Highlight video 4")}
     </div>
   </div>
 </section>
@@ -609,14 +653,6 @@ highlights = head("highlights.html",
     </div>
   </div>
 </section>
-<div class="lb" role="dialog" aria-modal="true" aria-label="Sample highlight video">
-  <button type="button" class="lb-x" aria-label="Close video">&times;</button>
-  <div class="lb-box">
-    <video controls playsinline preload="none" poster="media/hero-poster.webp"><source src="media/hero-1080.mp4" type="video/mp4"></video>
-    <p class="lb-cap"><span class="tag">Sample</span><span class="lb-t"></span><span class="muted">Stock clip standing in for a real highlight video.</span></p>
-  </div>
-</div>
-{cta()}
 """ + FOOT
 
 # ---------------- BOOK ----------------

@@ -58,7 +58,7 @@
   var curtain = $(".curtain");
   try { sessionStorage.removeItem("mst-trans"); } catch (e) {}
   if (motion && html.classList.contains("trans-in")) {
-    g.fromTo(curtain, { scaleY: 1, transformOrigin: "top" }, { scaleY: 0, duration: 0.8, ease: "power4.inOut", delay: 0.05,
+    g.fromTo(curtain, { scaleY: 1, transformOrigin: "top" }, { scaleY: 0, duration: 0.8, ease: "power4.inOut", delay: 0.15,
       onComplete: function () { html.classList.remove("trans-in"); g.set(curtain, { clearProps: "all" }); } });
   }
   if (motion) {
@@ -73,7 +73,7 @@
       setMenu(false);
       g.fromTo(curtain, { scaleY: 0, transformOrigin: "bottom" }, { scaleY: 1, duration: 0.6, ease: "power4.inOut",
         onComplete: function () { location.href = a.href; } });
-      g.fromTo($("span", curtain), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, delay: 0.25 });
+      g.fromTo($(".foot-word", curtain), { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: 0.5, delay: 0.2, ease: "power3.out" });
     });
     window.addEventListener("pageshow", function (e) { if (e.persisted) { g.set(curtain, { scaleY: 0 }); html.classList.remove("trans-in"); } });
   }
@@ -133,7 +133,7 @@
 
     /* parallax images */
     $$(".phero-img img").forEach(function (img) {
-      g.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: img.closest(".phero"), start: "top top", end: "bottom top", scrub: true } });
+      g.fromTo(img, { yPercent: 0 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: img.closest(".phero"), start: "top top", end: "bottom top", scrub: true } });
     });
     $$("[data-par]").forEach(function (img) {
       if (img.closest(".phero")) return;
@@ -202,12 +202,13 @@
     var mm = g.matchMedia();
     mm.add("(min-width:900px)", function () {
       $$("[data-hs],[data-path]").forEach(function (sec) {
-        var track = $(".hs-track,.path-track", sec), bar = $(".hs-bar i", sec);
+        var track = $(".hs-track,.path-track", sec), bar = $(".hs-bar i", sec), pinEl = $(".hs-pin,.path-pin", sec);
         sec.classList.add("pin");
         var dist = function () { return Math.max(0, track.scrollWidth - innerWidth); };
+        // pin once the cards are centred on screen, so they're fully visible while they slide
         var tw = g.to(track, { x: function () { return -dist(); }, ease: "none",
-          scrollTrigger: { trigger: sec, start: "top top", end: function () { return "+=" + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
-        if (bar) g.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { trigger: sec, start: "top top", end: function () { return "+=" + dist(); }, scrub: true } });
+          scrollTrigger: { trigger: pinEl, start: "center center", end: function () { return "+=" + dist(); }, pin: true, scrub: 1, invalidateOnRefresh: true } });
+        if (bar) g.to(bar, { scaleX: 1, ease: "none", scrollTrigger: { trigger: pinEl, start: "center center", end: function () { return "+=" + dist(); }, scrub: true } });
         return function () { sec.classList.remove("pin"); g.set(track, { clearProps: "x" }); tw.kill(); };
       });
     });
@@ -235,20 +236,36 @@
     g.fromTo(s, { x: 0 }, { x: function () { return -(s.scrollWidth - innerWidth); }, ease: "none", scrollTrigger: { trigger: s, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
   });
 
-  /* ---------- reviews ---------- */
-  $$("[data-reviews]").forEach(function (box) {
-    var slides = $$(".rev-slide", box), bars = $$(".rev-bars button", box), cur = 0, tw = null;
-    function show(i) {
-      slides[cur].classList.remove("on"); cur = i; slides[cur].classList.add("on");
-      bars.forEach(function (b, k) { var bi = $("i", b); if (g) g.set(bi, { scaleX: k < cur ? 1 : 0 }); });
-      if (motion) {
-        g.fromTo($(".rev-q", slides[cur]), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" });
-        if (tw) tw.kill();
-        tw = g.fromTo($("i", bars[cur]), { scaleX: 0 }, { scaleX: 1, duration: 7, ease: "none", onComplete: function () { show((cur + 1) % slides.length); } });
-      }
+  /* ---------- reviews carousel (3 at a time on desktop) ---------- */
+  $$("[data-carousel]").forEach(function (box) {
+    var track = $(".rtrack", box), cards = $$(".rcard", box), bar = $(".rprog i", box), cnt = $(".rcount b", box);
+    var i = 0, timer = null, paused = false;
+    function per() { return Math.max(1, Math.round(track.clientWidth / cards[0].offsetWidth)); }
+    function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+    function paint() {
+      var p = per(), n = cards.length;
+      bar.style.width = (p / n * 100) + "%";
+      bar.style.transform = "translateX(" + (i * 100 / p) + "%)";
+      cnt.textContent = String(i + 1).padStart(2, "0");
     }
-    bars.forEach(function (b, i) { b.addEventListener("click", function () { show(i); }); });
-    if (motion) ST.create({ trigger: box, start: "top 80%", once: true, onEnter: function () { show(0); } });
+    function go(k) {
+      var max = cards.length - per();
+      i = k > max ? 0 : (k < 0 ? max : k);
+      track.scrollTo({ left: i * step(), behavior: reduce ? "auto" : "smooth" });
+      paint();
+    }
+    $$(".rbtn", box).forEach(function (b) { b.addEventListener("click", function () { go(i + (+b.getAttribute("data-dir"))); restart(); }); });
+    var st;
+    track.addEventListener("scroll", function () {
+      clearTimeout(st); st = setTimeout(function () { i = Math.round(track.scrollLeft / step()); paint(); }, 120);
+    }, { passive: true });
+    function restart() { clearInterval(timer); if (!reduce) timer = setInterval(function () { if (!paused) go(i + 1); }, 4500); }
+    box.addEventListener("pointerenter", function () { paused = true; });
+    box.addEventListener("pointerleave", function () { paused = false; });
+    box.addEventListener("focusin", function () { paused = true; });
+    box.addEventListener("focusout", function () { paused = false; });
+    window.addEventListener("resize", paint);
+    paint(); restart();
   });
 
   /* ---------- in-view videos ---------- */
@@ -262,24 +279,8 @@
     }, { threshold: 0.25 }).observe(v);
   });
 
-  /* ---------- custom cursor + magnetic buttons ---------- */
+  /* ---------- magnetic buttons ---------- */
   if (motion && fine) {
-    html.classList.add("has-cursor");
-    var cur = $(".cursor"), ring = $(".c-ring"), dot = $(".c-dot"), lbl = $(".c-ring b");
-    var rx = g.quickTo(ring, "x", { duration: 0.45, ease: "power3" }), ry = g.quickTo(ring, "y", { duration: 0.45, ease: "power3" });
-    var dx = g.quickTo(dot, "x", { duration: 0.08 }), dy = g.quickTo(dot, "y", { duration: 0.08 });
-    window.addEventListener("pointermove", function (e) { rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY); });
-    document.addEventListener("pointerover", function (e) {
-      var t = e.target.closest("[data-cursor],a,button,summary,input,textarea,select");
-      cur.classList.remove("big", "hover", "hide");
-      if (!t) return;
-      var c = t.getAttribute("data-cursor");
-      if (c === "hide") { var inner = e.target.closest("a,button"); if (inner && inner !== t) cur.classList.add("hover"); else cur.classList.add("hide"); }
-      else if (c && c !== "hover") { lbl.textContent = c; cur.classList.add("big"); }
-      else cur.classList.add("hover");
-    });
-    document.addEventListener("pointerleave", function () { cur.classList.add("hide"); });
-
     $$("[data-mag]").forEach(function (el) {
       var s = +el.getAttribute("data-mag") || 20;
       var mx = g.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1,0.4)" }), my = g.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1,0.4)" });
@@ -290,16 +291,6 @@
       el.addEventListener("pointerleave", function () { mx(0); my(0); });
     });
 
-    /* service list: photo follows the cursor */
-    var fl = $(".float-img"), fimg = fl && $("img", fl);
-    $$("[data-float] li").forEach(function (li) {
-      li.addEventListener("pointerenter", function () { fimg.src = li.getAttribute("data-img"); fl.classList.add("on"); });
-      li.addEventListener("pointerleave", function () { fl.classList.remove("on"); });
-    });
-    if (fl) {
-      var fx = g.quickTo(fl, "x", { duration: 0.6, ease: "power3" }), fy = g.quickTo(fl, "y", { duration: 0.6, ease: "power3" });
-      window.addEventListener("pointermove", function (e) { fx(e.clientX + 30); fy(e.clientY - 180); });
-    }
   }
 
   /* ---------- demo-only actions (payments, camp sign-up) ---------- */
@@ -361,6 +352,118 @@
         d.open = true;
         ans.animate([{ height: "0px", opacity: 0 }, { height: ans.offsetHeight + "px", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = function () { if (ST) ST.refresh(); };
       }
+    });
+  });
+
+
+  /* ---------- training: services orbiting a 3D soccer ball ----------
+     The ball is drawn by a small WebGL shader (no 3D library needed).
+     Scrolling rotates the ring of services; the front one is shown in detail. */
+  function makeBall(canvas) {
+    var gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return null;
+    var vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    var fs = [
+      "precision highp float;uniform vec2 uRes;uniform mat3 uM;uniform vec3 uP[12];uniform vec3 uH[20];",
+      "void main(){float m=min(uRes.x,uRes.y);vec2 uv=(gl_FragCoord.xy*2.-uRes)/m;float R=.97;vec2 p=uv/R;float d=length(p);float px=2./(m*R);",
+      "float a=clamp((1.-d)/px+.5,0.,1.);if(a<=0.){gl_FragColor=vec4(0.);return;}",
+      "vec2 pc=d>.9995?p*(.9995/d):p;vec3 n=vec3(pc,sqrt(max(0.,1.-dot(pc,pc))));vec3 q=uM*n;",
+      "float s1=-9.,s2=-9.,pent=0.;",
+      "for(int i=0;i<12;i++){float s=dot(q,uP[i])*1.0428;if(s>s1){s2=s1;s1=s;pent=1.;}else if(s>s2){s2=s;}}",
+      "for(int i=0;i<20;i++){float s=dot(q,uH[i])*1.0705;if(s>s1){s2=s1;s1=s;pent=0.;}else if(s>s2){s2=s;}}",
+      "float g=s1-s2;float seam=1.-smoothstep(.003,.003+px*.9,g);float puff=smoothstep(0.,.075,g);",
+      "vec3 base=mix(vec3(.93,.92,.9),vec3(.34,.045,.075),pent);",
+      "vec3 L=normalize(vec3(-.5,.62,.72));float diff=max(dot(n,L),0.);vec3 H=normalize(L+vec3(0.,0.,1.));",
+      "float spec=pow(max(dot(n,H),0.),70.)*.6*puff;float rim=pow(1.-n.z,2.6);",
+      "vec3 col=base*(.1+.95*diff)*(.62+.38*puff);col=mix(col,vec3(.015),seam*.9);col+=spec;",
+      "col+=vec3(.95,.2,.3)*rim*.6*clamp(.4-n.x*.6-n.y*.2,0.,1.);",
+      "gl_FragColor=vec4(col*a,a);}"
+    ].join("\n");
+    function sh(t, src) { var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var f = (1 + Math.sqrt(5)) / 2, P = [], Hx = [];
+    function nz(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
+    [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) {
+      P.push(nz([0, a, b * f]), nz([a, b * f, 0]), nz([b * f, 0, a]));
+      [-1, 1].forEach(function (c) { Hx.push(nz([a, b, c])); });
+      Hx.push(nz([0, a / f, b * f]), nz([a / f, b * f, 0]), nz([b * f, 0, a / f]));
+    }); });
+    gl.uniform3fv(gl.getUniformLocation(pr, "uP"), new Float32Array([].concat.apply([], P)));
+    gl.uniform3fv(gl.getUniformLocation(pr, "uH"), new Float32Array([].concat.apply([], Hx)));
+    var uRes = gl.getUniformLocation(pr, "uRes"), uM = gl.getUniformLocation(pr, "uM");
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(canvas.clientWidth * dpr);
+      if (canvas.width !== w) { canvas.width = canvas.height = w; gl.viewport(0, 0, w, w); }
+      gl.uniform2f(uRes, w, w);
+    }
+    function render(ry, rx) {
+      var cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+      // M = Ry * Rx, column-major
+      gl.uniformMatrix3fv(uM, false, new Float32Array([cy, 0, -sy, sy * sx, cx, cy * sx, sy * cx, -sx, cy * cx]));
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    resize();
+    return { render: render, resize: resize };
+  }
+
+  $$("[data-orbit]").forEach(function (sec) {
+    if (!motion) return;
+    var stage = $(".orb-stage", sec), ballEl = $(".orb-ball", sec), chips = $$(".ochip", sec);
+    var panels = $$(".opanel", sec), nav = $$(".orb-nav li", sec), N = chips.length;
+    sec.classList.add("live");
+    var ball = makeBall($("canvas", sec));
+    var cx = 0, cy = 0, R = 100, target = 0, cur = 0, active = 0, visible = false, t0 = performance.now();
+    function layout() {
+      var sr = stage.getBoundingClientRect(), br = ballEl.getBoundingClientRect();
+      cx = br.left - sr.left + br.width / 2; cy = br.top - sr.top + br.height / 2; R = br.width / 2;
+      if (ball) ball.resize();
+    }
+    function setActive(a) {
+      if (a === active) return;
+      var out = panels[active], inn = panels[a];
+      g.to(out, { opacity: 0, y: -20, duration: 0.3, onComplete: function () { out.classList.remove("on"); } });
+      inn.classList.add("on");
+      g.fromTo(inn.children, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: "power3.out", overwrite: true });
+      g.set(inn, { opacity: 1, y: 0 });
+      nav.forEach(function (li, k) { li.classList.toggle("on", k === a); });
+      active = a;
+    }
+    function frame() {
+      if (!visible) return;
+      cur += (target - cur) * 0.09;
+      var ang = cur * Math.PI * 2 / N, mob = innerWidth < 900;
+      var rx = R * (mob ? 1.05 : 1.5), ry = R * (mob ? 0.6 : 0.5);
+      chips.forEach(function (c, i) {
+        var th = i * Math.PI * 2 / N - ang, z = Math.cos(th), k = (z + 1) / 2;
+        var x = cx + Math.sin(th) * rx, y = cy + z * ry + (mob ? R * 0.05 : 0);
+        var sc = 0.62 + 0.38 * k;
+        c.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%) scale(" + sc.toFixed(3) + ")";
+        c.style.opacity = (0.18 + 0.82 * k * k).toFixed(3);
+        c.style.filter = z < 0.6 ? "blur(" + ((0.6 - z) * 1.6).toFixed(2) + "px)" : "none";
+        c.style.zIndex = z > 0 ? 10 + Math.round(z * 5) : 2;
+        c.classList.toggle("on", i === active);
+      });
+      if (ball) {
+        var t = (performance.now() - t0) / 1000;
+        ball.render(-ang * 1.35 + t * 0.12, 0.38 + Math.sin(t * 0.5) * 0.06 + (target - cur) * 0.25);
+      }
+    }
+    layout(); visible = true; frame(); visible = false;
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(sec);
+    window.addEventListener("resize", layout);
+    g.ticker.add(frame);
+    ST.create({
+      trigger: sec, start: "top top", end: function () { return "+=" + innerHeight * (N - 1) * 0.8; },
+      pin: stage, scrub: true, invalidateOnRefresh: true, onRefresh: layout,
+      snap: { snapTo: 1 / (N - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: "power2.inOut" },
+      onUpdate: function (self) { target = self.progress * (N - 1); setActive(Math.round(target)); }
     });
   });
 

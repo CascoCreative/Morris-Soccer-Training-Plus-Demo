@@ -37,8 +37,7 @@ try{if(!rm&&false&&!sessionStorage.getItem("mst-seen"))h.classList.add("first-vi
     <p class="ld-count"><span id="ld-n">0</span><small>%</small></p>
   </div>
 </div>
-<div class="curtain" aria-hidden="true"><span>Morris</span></div>
-<div class="cursor" aria-hidden="true"><div class="c-ring"><b></b></div><div class="c-dot"></div></div>
+<div class="curtain" aria-hidden="true"><span class="foot-word">Morris</span></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="hd">
   <div class="demo-bar">Plus plan demo by <a href="https://cascocreative.com" target="_blank" rel="noopener">Casco Creative</a>. Reviews, camps, highlight videos and payments are samples. Compare: <a href="https://morris-soccer-training.morrissportssites.workers.dev/">Starter</a> &middot; <a href="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/">Standard</a></div>
@@ -53,7 +52,7 @@ try{if(!rm&&false&&!sessionStorage.getItem("mst-seen"))h.classList.add("first-vi
       <a href="book.html"><span data-t="Book">Book</span></a>
     </nav>
     <div class="hd-right">
-      <a href="book.html" class="btn btn-sm" data-mag>Book<span class="xs-hide">&nbsp;a Session</span></a>
+      <a href="book.html" class="btn btn-sm" data-mag><span>Book<span class="xs-hide"> a Session</span></span></a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
     </div>
   </div>
@@ -77,43 +76,72 @@ try{if(!rm&&false&&!sessionStorage.getItem("mst-seen"))h.classList.add("first-vi
     <p class="lead" data-rv>Individual and small-group training for ages 8-16 and every skill level, plus film and recruiting help for older players.</p>
   </div>
 </section>
-<section class="sec" aria-labelledby="list-h" style="padding-top:clamp(3rem,6vw,5rem)">
+<section class="orbit" aria-labelledby="orb-h" data-orbit>
+  <div class="orb-stage">
+    <div class="orb-glow" aria-hidden="true"></div>
+    <div class="orb-ring" aria-hidden="true"></div>
+    <div class="orb-ball" aria-hidden="true"><canvas></canvas><span class="orb-shadow"></span></div>
+      <div class="ochip" data-i="0" aria-hidden="true"><span class="oc-n">01</span><span class="oc-name">Individual</span><span class="oc-p">$40</span></div>
+      <div class="ochip" data-i="1" aria-hidden="true"><span class="oc-n">02</span><span class="oc-name">Small Group</span><span class="oc-p">$20</span></div>
+      <div class="ochip" data-i="2" aria-hidden="true"><span class="oc-n">03</span><span class="oc-name">Highlight Video</span><span class="oc-p">$50</span></div>
+      <div class="ochip" data-i="3" aria-hidden="true"><span class="oc-n">04</span><span class="oc-name">Film Review</span><span class="oc-p">Add-on</span></div>
+      <div class="ochip" data-i="4" aria-hidden="true"><span class="oc-n">05</span><span class="oc-name">Recruiting</span><span class="oc-p">Add-on</span></div>
+    <div class="orb-hud">
+      <p class="eyebrow"><span class="n">Training</span> Services</p>
+      <h2 id="orb-h" class="sr">Services and prices</h2>
+      <div class="orb-panels">
+        <article class="opanel on" data-i="0">
+          <p class="op-n"><b>01</b> / 05</p>
+          <h3>Individual Training</h3>
+          <p class="op-price">$40<small>per session</small></p>
+          <p class="op-t">One-on-one sessions built around your game. We focus on what you need most, whether that's first touch, 1v1 moves, finishing or defending.</p>
+          <ul><li>One-on-one, 60-90 minutes</li><li>Built around your player's goals</li><li>Ages 8-16, any skill level</li></ul>
+          <div class="op-act"><button type="button" class="btn" data-demo="pay" data-what="Individual Training, $40">Pay for a session <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+        </article>
+        <article class="opanel" data-i="1">
+          <p class="op-n"><b>02</b> / 05</p>
+          <h3>Small Group Training</h3>
+          <p class="op-price">$20<small>per person</small></p>
+          <p class="op-t">Up to 6 players per group. A good fit for teammates or friends who want to train together and split the cost.</p>
+          <ul><li>Up to 6 players</li><li>60-90 minutes</li><li>Train with teammates or friends</li></ul>
+          <div class="op-act"><button type="button" class="btn" data-demo="pay" data-what="Small Group Training, $20 per person">Pay per player <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+        </article>
+        <article class="opanel" data-i="2">
+          <p class="op-n"><b>03</b> / 05</p>
+          <h3>Highlight Video Making</h3>
+          <p class="op-price">$50<small>per video</small></p>
+          <p class="op-t">For players building a recruiting profile. I edit your game film into a highlight video you can send to college coaches.</p>
+          <ul><li>Edited from your game film</li><li>Ready to send to college coaches</li></ul>
+          <div class="op-act"><button type="button" class="btn" data-demo="pay" data-what="Highlight Video, $50">Order a video <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button></div>
+        </article>
+        <article class="opanel" data-i="3">
+          <p class="op-n"><b>04</b> / 05</p>
+          <h3>Film Review</h3>
+          <p class="op-price">Add-on<small>price varies</small></p>
+          <p class="op-t">Usually added to a session. We go through your game film together and turn what we see into things to work on.</p>
+          <ul><li>Added to a session</li><li>Game film, broken down together</li><li>Ask about price when you book</li></ul>
+          <div class="op-act"><a href="book.html" class="btn btn-ghost">Ask when you book <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+        </article>
+        <article class="opanel" data-i="4">
+          <p class="op-n"><b>05</b> / 05</p>
+          <h3>College Recruiting Advising</h3>
+          <p class="op-price">Add-on<small>price varies</small></p>
+          <p class="op-t">Usually added to a session. Guidance on the recruiting process from someone who just went through it.</p>
+          <ul><li>Added to a session</li><li>Help with the recruiting process</li><li>Ask about price when you book</li></ul>
+          <div class="op-act"><a href="book.html" class="btn btn-ghost">Ask when you book <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+    <ol class="orb-nav" aria-hidden="true"><li data-i="0" class="on"><span>01</span>Individual</li><li data-i="1"><span>02</span>Small Group</li><li data-i="2"><span>03</span>Highlight Video</li><li data-i="3"><span>04</span>Film Review</li><li data-i="4"><span>05</span>Recruiting</li></ol>
+    <p class="orb-hint" aria-hidden="true">Scroll to rotate</p>
+  </div>
+</section>
+<section class="sec" aria-labelledby="det-h">
   <div class="wrap">
-    <h2 id="list-h" class="sr">Services</h2>
-    <ul class="svc" data-float>
-      <li data-rv data-img="img/training-tall.webp">
-        <span class="i">01</span>
-        <div><h3>Individual Training</h3><p>One-on-one sessions built around your game. We focus on what you need most, whether that's first touch, 1v1 moves, finishing or defending.</p></div>
-        <p class="pr">$40<small>per session</small></p>
-        <img class="thumb" src="img/training-tall.webp" alt="" loading="lazy">
-      </li>
-      <li data-rv data-img="img/training.webp">
-        <span class="i">02</span>
-        <div><h3>Small Group Training</h3><p>Up to 6 players per group. A good fit for teammates or friends who want to train together and split the cost.</p></div>
-        <p class="pr">$20<small>per person</small></p>
-        <img class="thumb" src="img/training.webp" alt="" loading="lazy">
-      </li>
-      <li data-rv data-img="media/hero-poster.webp">
-        <span class="i">03</span>
-        <div><h3>Highlight Video Making</h3><p>For players building a recruiting profile. I edit your game film into a highlight video you can send to college coaches.</p></div>
-        <p class="pr">$50<small>per video</small></p>
-        <img class="thumb" src="media/hero-poster.webp" alt="" loading="lazy">
-      </li>
-      <li data-rv data-img="img/union-26.webp">
-        <span class="i">04</span>
-        <div><h3>Film Review</h3><p>Usually added to a session. We go through your game film together and turn what we see into things to work on.</p></div>
-        <p class="pr">Add-on<small>price varies</small></p>
-        <img class="thumb" src="img/union-26.webp" alt="" loading="lazy">
-      </li>
-      <li data-rv data-img="img/media-day.webp">
-        <span class="i">05</span>
-        <div><h3>College Recruiting Advising</h3><p>Usually added to a session. Guidance on the recruiting process from someone who just went through it.</p></div>
-        <p class="pr">Add-on<small>price varies</small></p>
-        <img class="thumb" src="img/media-day.webp" alt="" loading="lazy">
-      </li>
-    </ul>
+    <p class="eyebrow" data-rv>Session details</p>
+    <h2 id="det-h" class="display h-lg" data-split style="margin-top:1rem">The <span class="accent">details</span></h2>
     <dl class="stats "><div data-rv><dt>Max group size</dt><dd><span data-count="6">6</span></dd></div><div data-rv><dt>Minutes per session</dt><dd><span data-count="90">90</span></dd></div><div data-rv><dt>Youngest age</dt><dd><span data-count="8">8</span></dd></div><div data-rv><dt>Oldest age</dt><dd><span data-count="16">16</span></dd></div></dl>
-    <p class="muted" data-rv style="margin-top:1.5rem">Sessions run 60 to 90 minutes. Bring cleats and water. I bring all the other equipment.</p>
+    <p class="muted" data-rv style="margin-top:1.5rem">Sessions run 60 to 90 minutes. Bring cleats and water. I bring all the other equipment. Please cancel at least 24 hours ahead. Sessions can also be cancelled because of bad weather.</p>
   </div>
 </section>
 <div class="marq" aria-hidden="true">
@@ -218,7 +246,6 @@ try{if(!rm&&false&&!sessionStorage.getItem("mst-seen"))h.classList.add("first-vi
   </div>
 </footer>
 <div class="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong></strong><span></span></div></div>
-<div class="float-img" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></div>
 <script src="js/gsap.min.js" defer></script>
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/lenis.min.js" defer></script>
