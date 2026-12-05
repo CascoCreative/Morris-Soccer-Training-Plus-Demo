@@ -22,7 +22,7 @@
   /* ---------- smooth scroll ---------- */
   var lenis = null;
   if (motion && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.14, smoothWheel: true });
     lenis.on("scroll", ST.update);
     g.ticker.add(function (t) { lenis.raf(t * 1000); });
     g.ticker.lagSmoothing(0);
@@ -57,10 +57,11 @@
   /* ---------- page transitions ---------- */
   var curtain = $(".curtain");
   try { sessionStorage.removeItem("mst-trans"); } catch (e) {}
-  if (motion && html.classList.contains("trans-in")) {
+  var revealCurtain = function () {};
+  if (motion && html.classList.contains("trans-in")) revealCurtain = function () {
     g.fromTo(curtain, { scaleY: 1, transformOrigin: "top" }, { scaleY: 0, duration: 0.8, ease: "power4.inOut", delay: 0.15,
       onComplete: function () { html.classList.remove("trans-in"); g.set(curtain, { clearProps: "all" }); } });
-  }
+  };
   if (motion) {
     document.addEventListener("click", function (e) {
       var a = e.target.closest("a");
@@ -71,7 +72,7 @@
       e.preventDefault();
       try { sessionStorage.setItem("mst-trans", "1"); } catch (err) {}
       setMenu(false);
-      g.fromTo(curtain, { scaleY: 0, transformOrigin: "bottom" }, { scaleY: 1, duration: 0.6, ease: "power4.inOut",
+      g.fromTo(curtain, { scaleY: 0, transformOrigin: "bottom" }, { scaleY: 1, duration: 0.5, ease: "power4.inOut",
         onComplete: function () { location.href = a.href; } });
       g.fromTo($(".foot-word", curtain), { opacity: 0, yPercent: 30 }, { opacity: 1, yPercent: 0, duration: 0.5, delay: 0.2, ease: "power3.out" });
     });
@@ -151,13 +152,15 @@
     v.src = v.getAttribute(innerWidth < 760 ? "data-src-sm" : "data-src-lg");
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
-  loadVideo(vid);
+  // start the background video once the page has loaded (keeps the opening smooth)
+  function lateVideo() { setTimeout(function () { loadVideo(vid); }, html.classList.contains("first-visit") ? 1400 : 200); }
+  if (document.readyState === "complete") lateVideo(); else window.addEventListener("load", lateVideo);
   if (motion && html.classList.contains("first-visit")) {
     if (lenis) lenis.stop();
     var n = { v: 0 }, out = $("#ld-n");
     var tl = g.timeline();
-    tl.to(n, { v: 100, duration: 1.8, ease: "power2.inOut", onUpdate: function () { out.textContent = Math.round(n.v); } })
-      .to(".ld-bar i", { scaleX: 1, duration: 1.8, ease: "power2.inOut" }, 0)
+    tl.to(n, { v: 100, duration: 1.4, ease: "power2.inOut", onUpdate: function () { out.textContent = Math.round(n.v); } })
+      .to(".ld-bar i", { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 0)
       .to(".ld-inner", { opacity: 0, duration: 0.3 })
       .to(".ld-bar", { scaleX: 0, transformOrigin: "right", duration: 0.4, ease: "power2.in" }, "<")
       .to(".ld-top", { yPercent: -100, duration: 1.1, ease: "power4.inOut" })
@@ -219,8 +222,10 @@
   if (motion && rows.length) {
     var vel = 0;
     if (lenis) lenis.on("scroll", function (l) { vel = l.velocity || 0; });
-    var pos = rows.map(function () { return 0; });
+    var pos = rows.map(function () { return 0; }), marqOn = false;
+    new IntersectionObserver(function (es) { marqOn = es[0].isIntersecting; }).observe(rows[0].parentNode);
     g.ticker.add(function () {
+      if (!marqOn) return;
       rows.forEach(function (r, i) {
         var dir = +r.getAttribute("data-marq"), w = r.scrollWidth / 3;
         pos[i] -= (0.6 + Math.min(Math.abs(vel), 40) * 0.35) * dir;
@@ -415,59 +420,91 @@
 
   $$("[data-orbit]").forEach(function (sec) {
     if (!motion) return;
-    var stage = $(".orb-stage", sec), ballEl = $(".orb-ball", sec), chips = $$(".ochip", sec);
-    var panels = $$(".opanel", sec), nav = $$(".orb-nav li", sec), N = chips.length;
+    var scene = $(".orb-scene", sec), ballEl = $(".orb-ball", sec), chips = $$(".ochip", sec);
+    var panels = $$(".opanel", sec), cnt = $(".orb-ctl .rcount b", sec), hint = $(".orb-hint", sec), N = chips.length;
     sec.classList.add("live");
     var ball = makeBall($("canvas", sec));
     var cx = 0, cy = 0, R = 100, target = 0, cur = 0, active = 0, visible = false, t0 = performance.now();
+    var mod = function (a) { return ((a % N) + N) % N; };
     function layout() {
-      var sr = stage.getBoundingClientRect(), br = ballEl.getBoundingClientRect();
-      cx = br.left - sr.left + br.width / 2; cy = br.top - sr.top + br.height / 2; R = br.width / 2;
+      cx = scene.clientWidth / 2; cy = scene.clientHeight / 2; R = ballEl.offsetWidth / 2;
       if (ball) ball.resize();
     }
     function setActive(a) {
       if (a === active) return;
       var out = panels[active], inn = panels[a];
-      g.to(out, { opacity: 0, y: -20, duration: 0.3, onComplete: function () { out.classList.remove("on"); } });
+      g.killTweensOf([out, inn]);
+      g.to(out, { opacity: 0, duration: 0.2, onComplete: function () { out.classList.remove("on"); } });
       inn.classList.add("on");
-      g.fromTo(inn.children, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: "power3.out", overwrite: true });
-      g.set(inn, { opacity: 1, y: 0 });
-      nav.forEach(function (li, k) { li.classList.toggle("on", k === a); });
+      g.fromTo(inn, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" });
+      cnt.textContent = "0" + (a + 1);
       active = a;
     }
+    function go(i) { // rotate the shortest way to service i
+      var base = Math.round(target), d = i - mod(base);
+      if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+      target = base + d; touched();
+    }
+    function step(d) { target = Math.round(target) + d; touched(); }
+    function touched() { hint.classList.add("gone"); setActive(mod(Math.round(target))); }
+
+    // drag / swipe to spin
+    var drag = null, moved = false;
+    scene.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, t: target, lx: e.clientX, lt: performance.now(), v: 0 }; moved = false;
+      scene.classList.add("drag");
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 5) moved = true;
+      if (!moved) return;
+      var now = performance.now(), nt = drag.t - dx / (R * 1.6);
+      drag.v = (nt - target) / Math.max(1, now - drag.lt); drag.lt = now;
+      target = nt; touched();
+    });
+    function release() {
+      if (!drag) return;
+      scene.classList.remove("drag");
+      if (moved) { target = Math.round(target + Math.max(-2, Math.min(2, drag.v * 220))); touched(); }
+      drag = null;
+    }
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", function () { if (drag) { moved = false; drag = null; scene.classList.remove("drag"); target = Math.round(target); touched(); } });
+    chips.forEach(function (c, i) { c.addEventListener("click", function (e) { if (moved) { e.preventDefault(); return; } go(i); }); });
+    $$("[data-orb]", sec).forEach(function (b) { b.addEventListener("click", function () { step(+b.getAttribute("data-orb")); }); });
+    scene.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+
     function frame() {
       if (!visible) return;
-      cur += (target - cur) * 0.09;
+      cur += (target - cur) * (drag ? 0.3 : 0.1);
       var ang = cur * Math.PI * 2 / N, mob = innerWidth < 900;
-      var rx = R * (mob ? 1.05 : 1.5), ry = R * (mob ? 0.6 : 0.5);
+      var rx = R * (mob ? 1.12 : 1.55), ry = R * (mob ? 0.62 : 0.5);
       chips.forEach(function (c, i) {
         var th = i * Math.PI * 2 / N - ang, z = Math.cos(th), k = (z + 1) / 2;
-        var x = cx + Math.sin(th) * rx, y = cy + z * ry + (mob ? R * 0.05 : 0);
-        var sc = 0.62 + 0.38 * k;
-        c.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%) scale(" + sc.toFixed(3) + ")";
-        c.style.opacity = (0.18 + 0.82 * k * k).toFixed(3);
-        c.style.filter = z < 0.6 ? "blur(" + ((0.6 - z) * 1.6).toFixed(2) + "px)" : "none";
+        var x = cx + Math.sin(th) * rx, y = cy + z * ry;
+        c.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%) scale(" + (0.68 + 0.32 * k).toFixed(3) + ")";
+        c.style.opacity = (0.3 + 0.7 * k * k).toFixed(3);
         c.style.zIndex = z > 0 ? 10 + Math.round(z * 5) : 2;
         c.classList.toggle("on", i === active);
       });
       if (ball) {
         var t = (performance.now() - t0) / 1000;
-        ball.render(-ang * 1.35 + t * 0.12, 0.38 + Math.sin(t * 0.5) * 0.06 + (target - cur) * 0.25);
+        ball.render(-ang * 1.35 + t * 0.15, 0.38 + Math.sin(t * 0.5) * 0.06 + (target - cur) * 0.2);
       }
     }
     layout(); visible = true; frame(); visible = false;
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(sec);
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(scene);
     window.addEventListener("resize", layout);
     g.ticker.add(frame);
-    ST.create({
-      trigger: sec, start: "top top", end: function () { return "+=" + innerHeight * (N - 1) * 0.8; },
-      pin: stage, scrub: true, invalidateOnRefresh: true, onRefresh: layout,
-      snap: { snapTo: 1 / (N - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: "power2.inOut" },
-      onUpdate: function (self) { target = self.progress * (N - 1); setActive(Math.round(target)); }
-    });
   });
 
   window.addEventListener("load", function () { if (ST) ST.refresh(); });
+  requestAnimationFrame(function () { requestAnimationFrame(revealCurtain); });
 })();
 
 /* ---------- inquiry form (Formspree) ---------- */

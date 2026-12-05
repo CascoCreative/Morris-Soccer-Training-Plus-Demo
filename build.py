@@ -77,7 +77,6 @@ try{{if(!rm&&{str(page == "index.html").lower()}&&!sessionStorage.getItem("mst-s
   </div>
 </div>
 <div class="curtain" aria-hidden="true"><span class="foot-word">Morris</span></div>
-<div class="grain" aria-hidden="true"></div>
 {header(page)}
 <main id="main">
 """
@@ -91,7 +90,7 @@ def header(page):
     return f"""<header class="hd">
   <div class="demo-bar">Plus plan demo by <a href="https://cascocreative.com" target="_blank" rel="noopener">Casco Creative</a>. Reviews, camps, highlight videos and payments are samples. Compare: <a href="{LIVE}">Starter</a> &middot; <a href="{STANDARD}">Standard</a></div>
   <div class="wrap bar">
-    <a href="index.html" class="brand" data-cursor="hover"><img src="favicon.svg" alt="" width="30" height="30">Morris <span>Soccer</span></a>
+    <a href="index.html" class="brand" data-cursor="hover"><img decoding="async" src="favicon.svg" alt="" width="30" height="30">Morris <span>Soccer</span></a>
     <nav class="nav" aria-label="Main">
 {nav}
     </nav>
@@ -112,7 +111,7 @@ FOOT = f"""</main>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="index.html" class="brand"><img src="favicon.svg" alt="" width="30" height="30">Morris <span>Soccer</span> Training</a>
+        <a href="index.html" class="brand"><img decoding="async" src="favicon.svg" alt="" width="30" height="30">Morris <span>Soccer</span> Training</a>
         <p class="muted" style="margin-top:1rem;max-width:22rem">Private soccer training for ages 8-16. Portland, Maine and vicinity.</p>
       </div>
       <div>
@@ -164,7 +163,7 @@ def cta(title='Let&rsquo;s <span class="outline">train</span>', text="Tell me ab
 
 
 def phero(idx, eyebrow, h1, lead, img=None, alt="", pos="50% 40%"):
-    ph = (f'<div class="phero-img"><img src="{img}" alt="{alt}" style="object-position:{pos}" fetchpriority="high" data-par></div>') if img else ""
+    ph = (f'<div class="phero-img"><img decoding="async" src="{img}" alt="{alt}" style="object-position:{pos}" fetchpriority="high" data-par></div>') if img else ""
     return f"""
 <section class="phero{'' if img else ' plain'}">{ph}
   <span class="big-idx" aria-hidden="true">{idx}</span>
@@ -235,7 +234,7 @@ def pay_btn(label, what):
 # ---------------- HOME ----------------
 wall = "".join(f"""
     <a class="panel" href="about.html#path" data-cursor="View" data-wall>
-      <img src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}">
+      <img decoding="async" src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}">
       <span class="p-num">0{i+1}</span>
       <span class="p-in"><span class="p-lvl display">{lvl}</span><span class="p-meta" style="display:block">{meta}</span><span class="p-txt" style="display:block">{txt}</span></span>
     </a>""" for i, (slug, lvl, meta, txt, img, alt, pos) in enumerate(LEVELS))
@@ -314,7 +313,7 @@ home = head("index.html",
   <p class="swipe" aria-hidden="true">Swipe {ARR}</p>
   <div class="hs-track">{hcards}
       <a class="hcard img-card" href="training.html" data-cursor="View">
-        <img src="img/training.webp" alt="" loading="lazy">
+        <img decoding="async" src="img/training.webp" alt="" loading="lazy">
         <div class="hc-cap"><h3>All services <span class="accent">&amp; prices</span></h3><p>Pay online, compare sessions, download the price sheet.</p></div>
       </a>
   </div>
@@ -403,7 +402,7 @@ ORBIT = [  # name, short name, price, unit, text, details, pay label, pay what
 ]
 N_ORB = len(ORBIT)
 orb_chips = "".join(f"""
-      <div class="ochip" data-i="{i}" aria-hidden="true"><span class="oc-n">0{i+1}</span><span class="oc-name">{s}</span><span class="oc-p">{p}</span></div>""" for i, (n, s, p, u, t, d, pl, pw) in enumerate(ORBIT))
+      <button type="button" class="ochip" data-i="{i}" aria-label="Show {n}"><span class="oc-n">0{i+1}</span><span class="oc-name">{s}</span><span class="oc-p">{p}</span></button>""" for i, (n, s, p, u, t, d, pl, pw) in enumerate(ORBIT))
 orb_panels = "".join(f"""
         <article class="opanel{' on' if i == 0 else ''}" data-i="{i}">
           <p class="op-n"><b>0{i+1}</b> / 0{N_ORB}</p>
@@ -413,7 +412,7 @@ orb_panels = "".join(f"""
           <ul>{"".join(f"<li>{x}</li>" for x in d)}</ul>
           <div class="op-act">{(f'<button type="button" class="btn" data-demo="pay" data-what="{pw}">{pl} {ARR}</button>') if pl else (f'<a href="book.html" class="btn btn-ghost">Ask when you book {ARR}</a>')}</div>
         </article>""" for i, (n, s, p, u, t, d, pl, pw) in enumerate(ORBIT))
-orb_nav = "".join(f'<li data-i="{i}"{" class=\"on\"" if i == 0 else ""}><span>0{i+1}</span>{s}</li>' for i, (n, s, *_r) in enumerate(ORBIT))
+_unused_nav = "".join(f'<li data-i="{i}"{" class=\"on\"" if i == 0 else ""}><span>0{i+1}</span>{s}</li>' for i, (n, s, *_r) in enumerate(ORBIT))
 
 PLANS = [
     ("Individual", "$40", "per session", ["One-on-one with Ryan", "60-90 minutes", "Built around your player's goals", "Add film review or recruiting advising"], "Pay for a session", "Individual Training, $40", False),
@@ -437,17 +436,23 @@ training = head("training.html",
     "img/training.webp", "Ryan Morris working on 1v1 moves at a training session", "55% 35%") + f"""
 <section class="orbit" aria-labelledby="orb-h" data-orbit>
   <div class="orb-stage">
-    <div class="orb-glow" aria-hidden="true"></div>
-    <div class="orb-ring" aria-hidden="true"></div>
-    <div class="orb-ball" aria-hidden="true"><canvas></canvas><span class="orb-shadow"></span></div>{orb_chips}
     <div class="orb-hud">
       <p class="eyebrow"><span class="n">Training</span> Services</p>
-      <h2 id="orb-h" class="sr">Services and prices</h2>
+      <h2 id="orb-h" class="display h-md" style="margin-top:1rem">Spin the <span class="accent">ball</span></h2>
       <div class="orb-panels">{orb_panels}
       </div>
+      <div class="orb-ctl">
+        <button type="button" class="rbtn" data-orb="-1" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="rbtn" data-orb="1" aria-label="Next service">{ARR}</button>
+        <span class="rcount" aria-live="polite"><b>01</b> / 0{N_ORB}</span>
+      </div>
     </div>
-    <ol class="orb-nav" aria-hidden="true">{orb_nav}</ol>
-    <p class="orb-hint" aria-hidden="true">Scroll to rotate</p>
+    <div class="orb-scene" tabindex="0" aria-label="Services ring. Drag the ball or use the arrow keys to spin it.">
+      <div class="orb-glow" aria-hidden="true"></div>
+      <div class="orb-ring" aria-hidden="true"></div>
+      <div class="orb-ball" aria-hidden="true"><canvas></canvas><span class="orb-shadow"></span></div>{orb_chips}
+      <p class="orb-hint" aria-hidden="true"><span class="hand"></span>Drag to spin</p>
+    </div>
   </div>
 </section>
 <section class="sec" aria-labelledby="det-h">
@@ -498,7 +503,7 @@ training = head("training.html",
 # ---------------- ABOUT ----------------
 chaps = "".join(f"""
       <article class="chap">
-        <figure><img src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}"></figure>
+        <figure><img decoding="async" src="{img}" alt="{alt}" loading="lazy" style="object-position:{pos}"></figure>
         <div>
           <span class="big" aria-hidden="true">0{i+1}</span>
           <p class="when">{meta}</p>
@@ -515,7 +520,7 @@ about = head("about.html",
     "img/rising-wide.webp", "Ryan Morris on the ball for Phoenix Rising", "55% 0%") + f"""
 <section class="sec" aria-labelledby="col-h">
   <div class="wrap split">
-    <div class="frame" data-reveal><img src="img/media-day.webp" alt="Ryan Morris holding a ball in his Union College No. 4 jersey" width="800" height="1000" loading="lazy" data-par="8"></div>
+    <div class="frame" data-reveal><img decoding="async" src="img/media-day.webp" alt="Ryan Morris holding a ball in his Union College No. 4 jersey" width="800" height="1000" loading="lazy" data-par="8"></div>
     <div>
       <p class="eyebrow" data-rv>College soccer</p>
       <h2 id="col-h" class="display h-lg" data-split>Union <span class="accent">College</span></h2>
@@ -538,7 +543,7 @@ about = head("about.html",
   </div>
 </section>
 <section class="sec" aria-label="Photos" style="overflow:hidden">
-  <div class="strip" data-strip>{"".join(f'<img src="{s}" alt="" loading="lazy">' for s in strip_imgs)}</div>
+  <div class="strip" data-strip>{"".join(f'<img decoding="async" src="{s}" alt="" loading="lazy">' for s in strip_imgs)}</div>
 </section>
 {cta("Train with <span class='outline'>Ryan</span>", "Individual and small-group sessions in the Portland area for ages 8-16.")}
 """ + FOOT
